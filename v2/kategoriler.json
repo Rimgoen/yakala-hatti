@@ -1,0 +1,95 @@
+{
+  "aciklama": "Kontrollü sözlük. Her kategori bir DURUMDUR (araç türü değil): 'şu durumda kalınca buraya bak'. Model yalnız bu listeden seçer; liste kendiliğinden büyümez, öneriler koşu kaydında toplanır. Yeni kategori eklemek kullanıcının kararıdır. En çok 15.",
+  "kategoriler": [
+    {
+      "anahtar": "guc-yetmeyince",
+      "ad": "bilgisayarın gücü yetmeyince",
+      "tanim": "Laptopun ekran kartı, belleği ya da hızı bir işe yetmiyor: model açılmıyor, render saatler sürüyor, makine çöküyor; gücü başka yerden bulmak gerekiyor.",
+      "ornek_sozler": ["render çok uzun sürüyor", "bellek yetmiyor", "ekran kartı yine gitti", "bu model laptopta açılmıyor", "yeni bilgisayar mı alsam"]
+    },
+    {
+      "anahtar": "ucuza-uretim",
+      "ad": "para ödemeden ya da ucuza video, görsel, ses üretmek",
+      "tanim": "Yapay zekâyla video, görsel, müzik ya da ses üretmek gerekiyor ama pahalı aboneliğe para yok; ücretsiz ya da kullandıkça öde yol aranıyor.",
+      "ornek_sozler": ["ücretsiz video üreten bir şey var mı", "görsel üretmem lazım ama param yok", "ucuz video modeli", "bedava ses üretmek"]
+    },
+    {
+      "anahtar": "kodla-video",
+      "ad": "videoyu kodla ya da yapay zekâya kurgulatmak",
+      "tanim": "Kurguyu, hareketli grafiği, altyazıyı ya da videonun tamamını elle değil kodla ve yapay zekâ ajanıyla üretmek isteniyor.",
+      "ornek_sozler": ["kurguyu Claude yapsın", "kodla video üretmek", "altyazıyı otomatik koy", "hareketli grafik lazım", "bu videoyu sahne sahne çöz"]
+    },
+    {
+      "anahtar": "video-bicimi",
+      "ad": "kısa videoya biçim ve kanca ararken",
+      "tanim": "Reels ya da kısa video çekilecek; izleyiciyi ilk saniyede tutacak açılış, ekran düzeni, ritim ya da anlatım kalıbı aranıyor.",
+      "ornek_sozler": ["videoya nasıl başlasam", "kanca lazım", "bu video neden tutmuş", "reels için kalıp", "ekrana ne koysam"]
+    },
+    {
+      "anahtar": "hesap-buyutme",
+      "ad": "sosyal medya hesabını büyütmek ve yönetmek",
+      "tanim": "Bir hesabın izleyicisini artırmak, paylaşımı planlamak ya da otomatikleştirmek, hangi paylaşımın tuttuğunu sınamak gerekiyor.",
+      "ornek_sozler": ["etkileşim gelmiyor", "hesabı nasıl büyütürüm", "paylaşımı otomatik atsın", "hangi başlık tutar", "hesap adı boş mu"]
+    },
+    {
+      "anahtar": "ajan-duzeni",
+      "ad": "birden çok yapay zekâ ajanını birlikte çalıştırmak",
+      "tanim": "Ajanlara iş bölüştürmek, gece kendi başına çalıştırmak, birbirini denetletmek ya da ne yaptıklarını izlemek gerekiyor.",
+      "ornek_sozler": ["ajanlar gece çalışsın", "kim ne yaptı göremiyorum", "işi ajanlara böl", "ajan kendi işini denetlemesin", "telefondan ajana iş ver"]
+    },
+    {
+      "anahtar": "model-limiti",
+      "ad": "model parası ya da limiti yetmeyince",
+      "tanim": "Claude ya da başka bir modelin limiti doldu, aboneliği pahalı ya da hiç yok; ücretsiz ya da ucuz model, başka araç ya da işi ucuz modele verme yolu aranıyor.",
+      "ornek_sozler": ["limit doldu", "Claude'a param yok", "abonelik alamıyorum", "ücretsiz model var mı", "bu işi ucuz modele ver"]
+    },
+    {
+      "anahtar": "site-tasarimi",
+      "ad": "site ya da arayüz tasarlarken ilham ve kalite ölçüsü",
+      "tanim": "Bir site, sayfa ya da uygulama arayüzü tasarlanacak; özgün görünüm, düzen, hareket ya da 'iyi tasarım' ölçüsü için örnek aranıyor.",
+      "ornek_sozler": ["siteye özgün bir görünüm lazım", "sayfa sıradan duruyor", "özgün bir açılış ekranı", "galeri nasıl dizilir", "tasarım iyi mi nasıl ölçerim"]
+    },
+    {
+      "anahtar": "oyuna-malzeme",
+      "ad": "oyuna ses, efekt ya da sahne lazım olunca",
+      "tanim": "Oyun (ya da oyun videosu) yaparken ses efekti, görsel efekt, üç boyutlu sahne ya da karakter gibi hazır malzeme ya da onu üretecek yol gerekiyor.",
+      "ornek_sozler": ["oyunda ses yok", "oyuna efekt lazım", "sahneyi önce kabaca çizelim", "zıplama sesi nereden bulurum", "üç boyutlu model lazım"]
+    },
+    {
+      "anahtar": "cihaz-duzeni",
+      "ad": "bilgisayarı ve telefonu derli toplu, hızlı tutmak",
+      "tanim": "Laptop yavaşladı, disk doldu, telefondan bilgisayara dosya ya da bildirim taşımak gerekiyor; günlük kullanım için küçük yardımcı program aranıyor.",
+      "ornek_sozler": ["disk doldu", "laptop yavaşladı", "telefondaki dosyayı bilgisayara at", "bildirimleri bilgisayarda göreyim", "büyük dosya inmiyor"]
+    },
+    {
+      "anahtar": "gelir-fikri",
+      "ad": "gelir getirecek iş ya da müşteri ararken",
+      "tanim": "Para kazandıracak iş fikri, satılabilecek hizmet ya da ilk müşteriyi bulma yolu aranıyor.",
+      "ornek_sozler": ["nasıl para kazanırım", "ne satabilirim", "müşteri nereden bulurum", "bu fikir Türkiye'de tutar mı", "işletmelere ne yapabilirim"]
+    },
+    {
+      "anahtar": "beyin-duzeni",
+      "ad": "not sistemini ve yapay zekâyla çalışma biçimini geliştirmek",
+      "tanim": "İkinci beyin, hafıza, kural ve oturum düzeni: yapay zekânın seni daha iyi tanıması, aynı hatayı yinelememesi, kendi kendine kayıt tutması isteniyor.",
+      "ornek_sozler": ["aynı hatayı yine yaptı", "bunu hatırlamıyor", "nerede takılıyoruz ölç", "kuralı tutmuyor", "kararları kendisi kaydetsin"]
+    },
+    {
+      "anahtar": "guvenlik-dogrulama",
+      "ad": "bir kişiyi, siteyi ya da hesabı doğrulamak ve korunmak",
+      "tanim": "Karşıdaki kişi ya da servis güvenilir mi anlamak, paylaşmadan önce iz silmek, hesabı ve sunucuyu korumak gerekiyor.",
+      "ornek_sozler": ["bu adam gerçek mi", "bu site güvenilir mi", "fotoğrafta konum kalmış mı", "hesabım çalınmasın", "dolandırıcı olabilir mi"]
+    },
+    {
+      "anahtar": "baglama-otomasyon",
+      "ad": "bir uygulamayı yapay zekâya bağlamak, uzaktan çalıştırmak",
+      "tanim": "Bir uygulamayı, siteyi ya da cihazı yapay zekâya bağlamak, sunucuda sürekli açık tutmak ya da telefondan uzaktan ulaşmak gerekiyor.",
+      "ornek_sozler": ["bunu Claude'a bağlayabilir miyiz", "sunucuda sürekli açık kalsın", "telefondan sunucuya gireyim", "WhatsApp'tan sorsun", "sayfayı ajan okusun"]
+    },
+    {
+      "anahtar": "okul-gunluk",
+      "ad": "okulda, ders çalışırken ve günlük hayatta",
+      "tanim": "Ders çalışmak, bir konuyu öğrenmek, ödev hazırlamak ya da spor ve giyim gibi günlük işlerde kolaylık gerekiyor.",
+      "ornek_sozler": ["bu konuyu anlamıyorum", "sınava nasıl çalışsam", "ödev için sunum", "antrenmanı takip edeyim", "ne giysem"]
+    }
+  ]
+}

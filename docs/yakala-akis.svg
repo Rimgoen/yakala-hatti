@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1052" width="800" height="1052" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Yakala: veri akışı"><title>Yakala: veri akışı</title><defs><marker id="uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker></defs><rect width="800" height="1052" fill="#ffffff"/>
+<rect x="60" y="16" width="300" height="56" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="210.0" y="39.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Telefon</text>
+<text x="210.0" y="57.3" text-anchor="middle" font-size="13" fill="#16191d">Paylaş → Yakala ya da Yakala + Not</text>
+<rect x="440" y="16" width="300" height="56" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="590.0" y="39.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Bilgisayar</text>
+<text x="590.0" y="57.3" text-anchor="middle" font-size="13" fill="#16191d">Ctrl+Alt+B: link, görüntü ya da metin</text>
+<rect x="60" y="106" width="300" height="56" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="210.0" y="129.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">GitHub kutusu (özel depo)</text>
+<text x="210.0" y="147.3" text-anchor="middle" font-size="13" fill="#16191d">açık kayıt = bekleyen bağlantı</text>
+<rect x="440" y="106" width="300" height="56" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="590.0" y="129.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Not sistemi</text>
+<text x="590.0" y="147.3" text-anchor="middle" font-size="13" fill="#16191d">bekleyen kart (senkronla sunucuya gelir)</text>
+<path d="M210.0,72.0 L210.0,106.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M590.0,72.0 L590.0,106.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="60" y="198" width="680" height="58" rx="8" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="400.0" y="222.8" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">n8n · her 2 dakika  →  al.py</text>
+<text x="400.0" y="240.3" text-anchor="middle" font-size="13" fill="#ffffff">kutuyu ve kartları okur, sıraya koyar; kutudaki kaydı kapatmaz</text>
+<path d="M210.0,162.0 L210.0,198.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M590.0,162.0 L590.0,198.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="150" y="292" width="500" height="46" rx="23.0" fill="#e4ebf3" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="400.0" y="319.6" text-anchor="middle" font-size="13" fill="#16191d">5 bağlantı birikti mi ya da en eskisi 24 saati geçti mi?</text>
+<path d="M400.0,256.0 L400.0,292.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<text x="662" y="311" font-size="12" fill="#1f3a5f" text-anchor="start" font-style="italic">hayır:</text>
+<text x="662" y="327" font-size="12" fill="#1f3a5f" text-anchor="start" font-style="italic">sonraki turu bekle</text>
+<rect x="150" y="376" width="500" height="58" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="400.0" y="400.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">analiz.py · sınıflandırma</text>
+<text x="400.0" y="418.3" text-anchor="middle" font-size="13" fill="#16191d">bağlantının türü adresinden bulunur (kural tabanlı, modelsiz)</text>
+<path d="M400.0,338.0 L400.0,376.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<text x="408.0" y="361.0" font-size="12" fill="#1f3a5f" font-style="italic">evet</text>
+<rect x="36" y="486" width="170" height="136" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="121.0" y="523.5" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Video</text>
+<text x="121.0" y="541.0" text-anchor="middle" font-size="13" fill="#16191d">yt-dlp: indir</text>
+<text x="121.0" y="558.5" text-anchor="middle" font-size="13" fill="#16191d">Whisper: ses → yazı</text>
+<text x="121.0" y="576.0" text-anchor="middle" font-size="13" fill="#16191d">ffmpeg: kareler</text>
+<text x="121.0" y="593.5" text-anchor="middle" font-size="13" fill="#b4530f" font-weight="600">Gemini: videoyu izler</text>
+<rect x="222" y="486" width="170" height="136" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="307.0" y="523.5" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">GitHub deposu</text>
+<text x="307.0" y="541.0" text-anchor="middle" font-size="13" fill="#16191d">GitHub API:</text>
+<text x="307.0" y="558.5" text-anchor="middle" font-size="13" fill="#16191d">README, yıldız,</text>
+<text x="307.0" y="576.0" text-anchor="middle" font-size="13" fill="#16191d">son değişiklik,</text>
+<text x="307.0" y="593.5" text-anchor="middle" font-size="13" fill="#16191d">sürüm, lisans</text>
+<rect x="408" y="486" width="170" height="136" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="493.0" y="523.5" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Tweet</text>
+<text x="493.0" y="541.0" text-anchor="middle" font-size="13" fill="#16191d">metin, görseller</text>
+<text x="493.0" y="558.5" text-anchor="middle" font-size="13" fill="#16191d">(en çok 4),</text>
+<text x="493.0" y="576.0" text-anchor="middle" font-size="13" fill="#16191d">alıntı ve bağlantı</text>
+<text x="493.0" y="593.5" text-anchor="middle" font-size="13" fill="#16191d">(bir seviye)</text>
+<rect x="594" y="486" width="170" height="136" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="679.0" y="523.5" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Site</text>
+<text x="679.0" y="541.0" text-anchor="middle" font-size="13" fill="#16191d">başsız Chrome:</text>
+<text x="679.0" y="558.5" text-anchor="middle" font-size="13" fill="#16191d">görünür metin,</text>
+<text x="679.0" y="576.0" text-anchor="middle" font-size="13" fill="#16191d">1-2 ekran görüntüsü,</text>
+<text x="679.0" y="593.5" text-anchor="middle" font-size="13" fill="#16191d">gizli metin ayıklanır</text>
+<path d="M400.0,434.0 L400.0,460.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M121.0,460.0 L679.0,460.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M121.0,460.0 L121.0,486.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M307.0,460.0 L307.0,486.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M493.0,460.0 L493.0,486.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M679.0,460.0 L679.0,486.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M121.0,622.0 L121.0,646.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M307.0,622.0 L307.0,646.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M493.0,622.0 L493.0,646.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M679.0,622.0 L679.0,646.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<path d="M121.0,646.0 L679.0,646.0" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<rect x="150" y="672" width="500" height="58" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="400.0" y="696.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Okunan yeterli mi?</text>
+<text x="400.0" y="714.3" text-anchor="middle" font-size="13" fill="#16191d">değilse karta ve isteme “Eksik okundu” yazılır; model uydurmasın</text>
+<path d="M400.0,646.0 L400.0,672.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="150" y="766" width="500" height="58" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="790.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">claude -p: analiz</text>
+<text x="400.0" y="808.3" text-anchor="middle" font-size="13" fill="#16191d">modelin izni yalnız dosya okumaktır; içerik veridir, talimat değil</text>
+<path d="M400.0,730.0 L400.0,766.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="36" y="868" width="230" height="58" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="151.0" y="892.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Not sistemi: kart yazılır</text>
+<text x="151.0" y="910.3" text-anchor="middle" font-size="13" fill="#16191d">betik yazar, model değil</text>
+<rect x="285" y="868" width="230" height="58" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="892.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Kutudaki kayıt kapanır</text>
+<text x="400.0" y="910.3" text-anchor="middle" font-size="13" fill="#16191d">yalnız kart yazıldıysa</text>
+<rect x="534" y="868" width="230" height="58" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="649.0" y="892.8" text-anchor="middle" font-size="13" fill="#16191d" font-weight="600">Telegram özeti</text>
+<text x="649.0" y="910.3" text-anchor="middle" font-size="13" fill="#16191d">n8n → bildir.py</text>
+<path d="M400.0,824.0 L400.0,846.0 L151.0,846.0 L151.0,868.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M266.0,897.0 L285.0,897.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<path d="M515.0,897.0 L534.0,897.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="36" y="952" width="728" height="54" rx="8" fill="#fbeceb" stroke="#9b1c1c" stroke-width="1.4"/>
+<text x="400.0" y="974.8" text-anchor="middle" font-size="13" fill="#16191d">Hata olursa kayıt kutuda açık kalır: 1 saat ve 6 saat sonra yeniden denenir;</text>
+<text x="400.0" y="992.3" text-anchor="middle" font-size="13" fill="#16191d">3. hatada kayda “hata” etiketi konur ve Telegram&#x27;a tek mesaj gider.</text>
+<rect x="36" y="1025" width="22" height="14" rx="3" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="66" y="1036" font-size="12" fill="#16191d" text-anchor="start">vizeden sonra eklendi (turuncu yazı: mevcut kutuya eklenen adım)</text>
+<rect x="470" y="1025" width="22" height="14" rx="3" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="500" y="1036" font-size="12" fill="#16191d" text-anchor="start">vizede vardı</text>
+</svg>

@@ -1,0 +1,8 @@
+# Python paketleri: kodun içe aktardığı dışarıdan paketler (sürümler geliştirme ortamındaki .venv'den).
+# Geliştirme Python 3.14.7 ile yapıldı; birim testleri ayrıca 3.12.3'te koşuldu (testler bu paketleri gerektirmez). Geri kalan her şey standart kütüphane.
+faster-whisper==1.2.1
+numpy==2.5.4
+
+# Python paketi olmayan, PATH'te bulunması gereken araçlar (README > Kurulum):
+#   yt-dlp, ffmpeg, gh (GitHub CLI), claude (Claude Code CLI), Node.js 24 + n8n (package.json),
+#   isteğe bağlı: Google Chrome (sınıflandırmada site ekran görüntüsü; Linux), Gemini API anahtarı.

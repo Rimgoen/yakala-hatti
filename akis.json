@@ -1,0 +1,159 @@
+[
+  {
+    "id": "yakalaAkisi000001",
+    "name": "Yakala: telefondan vault'a",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "connections": {
+      "Her 2 dakika": {
+        "main": [
+          [
+            {
+              "node": "ntfy'dan yeni linkleri al",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ntfy'dan yeni linkleri al": {
+        "main": [
+          [
+            {
+              "node": "Linkleri ayır",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Linkleri ayır": {
+        "main": [
+          [
+            {
+              "node": "Videoyu analiz et",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Videoyu analiz et": {
+        "main": [
+          [
+            {
+              "node": "Sonucu mesaja çevir",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Sonucu mesaja çevir": {
+        "main": [
+          [
+            {
+              "node": "Telegram'a haber ver",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "name": "Her 2 dakika",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n2",
+        "name": "ntfy'dan yeni linkleri al",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "command": ".venv\\Scripts\\python.exe al.py"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Linkleri ayır",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          440,
+          0
+        ],
+        "parameters": {
+          "language": "javaScript",
+          "mode": "runOnceForAllItems",
+          "jsCode": "const veri = JSON.parse($input.first().json.stdout);\nconst kod = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');\nconst cikti = veri.linkler.map(hex => ({ json: { hex } }));\nreturn cikti;"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Videoyu analiz et",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          660,
+          0
+        ],
+        "parameters": {
+          "executeOnce": false,
+          "command": "=.venv\\Scripts\\python.exe analiz.py --hex {{ $json.hex }}"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "Sonucu mesaja çevir",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          880,
+          0
+        ],
+        "parameters": {
+          "language": "javaScript",
+          "mode": "runOnceForAllItems",
+          "jsCode": "const enc = new TextEncoder();\nconst kod = s => Array.from(enc.encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');\nconst bayt = s => enc.encode(s).length;\n// Mesaj komut satirina hex yazilir (cmd siniri 8191) ve Telegram 4096 karakter alir: 3500 bayt ikisine de sigar.\nconst SINIR = 3500;\nconst oku = j => { const k = (j.stdout || '').trim().split(/\\r?\\n/); try { return JSON.parse(k[k.length - 1]); } catch (e) { return { ok: false, adim: 'betik', hata: (j.stderr || 'çıktı okunamadı').slice(0, 200) }; } };\nconst zorla = s => { const c = []; let p = ''; for (const h of Array.from(s)) { if (bayt(p + h) > SINIR) { c.push(p); p = ''; } p += h; } if (p) c.push(p); return c; };\n// Metni once satirdan, sonra cumleden, sonra kelimeden boler; hicbiri yetmezse harften.\nconst bol = (s, duzey = 0) => {\n  if (bayt(s) <= SINIR) return [s];\n  const ayrac = [['\\n', /\\n/], [' ', /(?<=[.!?…])\\s+/], [' ', /\\s+/]][duzey];\n  if (!ayrac) return zorla(s);\n  const c = []; let p = '';\n  for (const parca of s.split(ayrac[1])) {\n    const aday = p ? p + ayrac[0] + parca : parca;\n    if (bayt(aday) <= SINIR) { p = aday; continue; }\n    if (p) c.push(p);\n    p = '';\n    if (bayt(parca) <= SINIR) p = parca; else c.push(...bol(parca, duzey + 1));\n  }\n  if (p) c.push(p);\n  return c;\n};\nconst sonuclar = $input.all().map(i => oku(i.json));\nconst iyi = sonuclar.filter(s => s.ok).length;\nconst bloklar = sonuclar.map((s, n) => s.ok\n  ? `${n + 1}. ✅ ${s.kanal || ''} ${s.url}\\n${(s.ozet || '').trim()}`\n  : `${n + 1}. ⚠️ ${s.url || '?'}\\n${s.adim}: ${(s.hata || '').slice(0, 160)}`);\nconst mesajlar = []; let simdi = `📥 Yakala: ${iyi}/${sonuclar.length} link işlendi, kartlar vault'ta.`;\nfor (const blok of bloklar) for (const parca of bol(blok)) {\n  const aday = simdi + '\\n\\n' + parca;\n  if (bayt(aday) <= SINIR) simdi = aday; else { mesajlar.push(simdi); simdi = parca; }\n}\nmesajlar.push(simdi);\nreturn mesajlar.map(m => ({ json: { hex: kod(m) } }));"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "Telegram'a haber ver",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          1100,
+          0
+        ],
+        "parameters": {
+          "command": "=.venv\\Scripts\\python.exe bildir.py {{ $json.hex }}"
+        }
+      }
+    ]
+  }
+]

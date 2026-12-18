@@ -1,0 +1,25 @@
+# Kişisel ayar ve profil (örnekleri: ayarlar.example.json, profil.example.md, .env.example)
+ayarlar.json
+profil.md
+.env
+*.env
+
+# Çalışma durumu ve kilitler (hat her turda yazar)
+durum.json
+durum.json.*
+bekci-durum.json*
+*.kilit
+
+# v2 çıktısı ve testlerin geçici klasörleri
+teslim/
+testler/.gecici-*/
+
+# Ortam, bağımlılık ve n8n verisi
+.venv/
+node_modules/
+package-lock.json
+.n8n/
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
