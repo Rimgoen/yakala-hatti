@@ -31,7 +31,8 @@ def acik(*yerler):
 class X(unittest.TestCase):
     def test_zincir_sirali_ve_tweetin_kendisi_yok(self):
         m = tepki.zincir_metni(tepki.x_zinciri(KONUSMA, "200"), "200")
-        self.assertLess(m.index("önceki · @veli: Var mı?"), m.index("devamı · @ali: Devamı burada"))
+        self.assertIn("devamı · @ali: Devamı burada", m)
+        self.assertNotIn("Var mı?", m)  # başkasının üst tweeti ana modele ve karta gitmez
         self.assertNotIn("Araç çıktı", m)
         self.assertEqual(tepki.zincir_metni([], "200"), "")
 
@@ -173,6 +174,23 @@ class VideoYorumlari(unittest.TestCase):
         self.assertEqual(tepki.instagram_yorumlari("<html>giriş yap</html>"), [])
         for u in ("https://www.instagram.com/p/abc_DE-1/", "https://www.instagram.com/reel/abc_DE-1/?igsh=x", "https://instagram.com/hesap.ad/reel/abc_DE-1"):
             self.assertEqual(tepki.instagram_kodu(u), "abc_DE-1", u)
+
+    def test_instagram_ek_sayfalar_okunur_ret_gelince_gelenle_yetinilir(self):
+        def sayfa(no, imlec):
+            return {"m": {"comments_connection": {"edges": [{"node": {"pk": str(no), "text": f"yorum {no}", "comment_like_count": no}}],
+                                                  "page_info": {"end_cursor": imlec, "has_next_page": bool(imlec)}}}}
+        html = '["LSD",[],{"token":"Ab-1"}] "media_id":"77" <script type="application/json">%s</script>' % json.dumps(sayfa(1, "i1"))
+        for cevaplar, beklenen in (([sayfa(2, "i2"), sayfa(3, None)], ["yorum 1", "yorum 2", "yorum 3"]), ([sayfa(2, "i2"), OSError("403")], ["yorum 1", "yorum 2"]),
+                                   ([OSError("giriş")], ["yorum 1"]), ([{"errors": []}], ["yorum 1"]), ([sayfa(9, "i1")], ["yorum 1", "yorum 9"])):
+            with mock.patch.object(tepki, "_json_al", side_effect=cevaplar) as al, mock.patch.object(tepki.time, "sleep"):
+                self.assertEqual([y["metin"] for y in tepki.instagram_yorumlari(tepki._instagram_ek_sayfalar(html, "abc"))], beklenen)
+            self.assertEqual((al.call_count, al.call_args_list[0][0][1]), (len(cevaplar), "www.instagram.com"))
+        with mock.patch.object(tepki, "_json_al", side_effect=[sayfa(5, f"s{i}") for i in range(20)]) as al, mock.patch.object(tepki.time, "sleep"):
+            tepki._instagram_ek_sayfalar(html, "abc")
+        self.assertEqual(al.call_count, tepki.INSTAGRAM_EK_SAYFA)  # üst sınır
+        with mock.patch.object(tepki, "_json_al") as al:  # jeton yoksa ağa çıkılmaz
+            self.assertEqual(len(tepki._instagram_ek_sayfalar(html.replace("LSD", "x"), "abc")), 1)
+            al.assert_not_called()
 
 
 if __name__ == "__main__":

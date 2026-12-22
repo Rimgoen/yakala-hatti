@@ -16,7 +16,7 @@ from yakala.gecmis import baglam_dosyalari_yaz
 from yakala.gemini import gemini_paketi, video_oku
 from yakala.okuyucu import siniflandir, ture_gore_oku
 from yakala.paket import bayat_paketleri_sil, paket_acik, paketi_kaydet, paketi_sil, paketi_yukle
-from yakala.elek import oneri_bolumu
+from yakala.elek import oneri_bolumu, onerisiz
 from yakala.tepki import tepki_ekle
 from yakala.slayt import foto_gonderisi, foto_oku
 from yakala.model import analiz_et, eksik_satiri, model_metni, olcum_hesapla, olcum_satiri, yeterli_mi
@@ -63,7 +63,7 @@ def isle_kart(kart_id, kuru):
             print(analiz)
         else:
             kart_tamamla(kart, None, bilgi, baslik, metin, analiz, 0)
-        ozet = ozet_cikar(analiz)
+        ozet = ozet_cikar(onerisiz(analiz))
         return {"ok": True, "url": baslik, "kart": None if kuru else str(kart), "kanal": "Bilgisayar",
                 "saniye": int(time.time() - bas), "ozet": ozet}
     finally:
@@ -177,7 +177,7 @@ def isle(url, kuru, gorsel=None, notu=""):
         dogrulama = "" if eksik else dogrula(url, analiz, bilgi, klasor, notu, gorsel)  # Eksik okunanın iddiası yoklanmaz
         if dogrulama:
             analiz = f"{analiz}\n\n{dogrulama}"
-        oneriler = oneri_bolumu(bilgi)  # Yorumlar: ana model görmez, karta yalnız süzülen adlar girer
+        oneriler = oneri_bolumu(bilgi, analiz)  # Yorumlar: ana model görmez, karta yalnız süzülen ad ve özetler girer
         if oneriler:
             analiz = f"{analiz}\n\n{oneriler}"
         etiket = etiket_satiri(analiz)
@@ -201,7 +201,7 @@ def isle(url, kuru, gorsel=None, notu=""):
                 etiket = ""  # Kart okunamadıysa özet bu denemenin analiziyle gider, etiket hiç söylenmez
             if paketli:
                 paketi_sil(url, gorsel)
-        ozet = ozet_cikar(analiz) + etiket
+        ozet = ozet_cikar(onerisiz(analiz)) + etiket
         if eksik:
             ozet = eksik_satiri(tur, eksik) + "\n" + ozet
         if not kuru and str(bilgi.get("_gemini", "")).startswith("yok"):

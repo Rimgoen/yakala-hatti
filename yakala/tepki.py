@@ -4,12 +4,17 @@ hesabına girmez. X dışındaki uçlar belgelenmemiştir, bir gün kapanabilir:
 (Koddaki "yorum" sözü asistanın yorumu için kullanılıyor; karışmasın diye bu parçanın adı "tepki".)"""
 import json
 import re
-from urllib.parse import parse_qs, urlsplit
+import time
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from yakala.ayar import ayar_oku
 from yakala.medya import denetli_ac
 
 TEPKI_SAYISI = 30  # TikTok'tan istenen yorum
+INSTAGRAM_EK_SAYFA = 5  # Sayfaya gömülü ilk 12 yorumdan sonra istenen sayfa (her biri 24 kadar yorum)
+INSTAGRAM_SURESI = 60  # saniye; dolunca yeni sayfa istenmez
+# Instagram'ın girişsiz gönderi sayfasının kendi "devamını getir" sorgusu; Instagram numarayı değiştirirse yalnız ilk sayfa okunur
+INSTAGRAM_SORGU = "29066632289630283"
 CEVAP_SINIRI = 8_000_000  # bayt
 TARAYICI = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36"
 
@@ -60,25 +65,36 @@ def _yazar(t):
     return str(_sozluk(t.get("author")).get("screen_name") or "").lower()
 
 
+ZINCIR_SINIRI = 6000  # karakter: uzun zincir makalenin ve bağlantıların yerini yemesin
+
+
 def x_zinciri(konusma, no):
-    """Saf: tweetin bağlı olduğu öbür tweetler (yanıt verdiği üst tweetler ve yazarın devamı), eskiden yeniye."""
-    zincir = [t for t in _liste(konusma.get("thread")) if str(t.get("id")) != str(no) and str(t.get("id") or "").isdigit()]
+    """Saf: yakalanan tweetin yazarının aynı konuşmadaki öbür tweetleri, eskiden yeniye. Başkasının tweeti girmez: zincir ana modele
+    ve karta ham gider, kartı okuyan ajanı kandıracak bir söz taşıyabilir. Yazar bilinmiyorsa zincir yok. Bozuk öğe atlanır."""
+    sahip = _yazar(_sozluk(konusma.get("status")))
+    zincir = [t for t in _liste(konusma.get("thread")) if sahip and _yazar(t) == sahip and str(t.get("id")) != str(no)
+              and re.fullmatch(r"[0-9]{1,25}", str(t.get("id"))) and isinstance(t.get("text"), (str, type(None)))]
     return sorted(zincir, key=lambda t: int(t["id"]))
 
 
 def zincir_metni(zincir, no):
-    """Saf: zincirin modele giden metni; "" = zincir yok."""
+    """Saf: zincirin modele giden metni, en çok ZINCIR_SINIRI karakter; "" = zincir yok."""
     satirlar = [f"- {'önceki' if int(t['id']) < int(no) else 'devamı'} · @{_sozluk(t.get('author')).get('screen_name') or '?'}: "
                 f"{(t.get('text') or '(metin yok)').strip()}" for t in zincir]
-    return "\n\nZincir (aynı konuşmanın öbür tweetleri, eskiden yeniye):\n" + "\n".join(satirlar) if satirlar else ""
+    if not satirlar:
+        return ""
+    metin = "\n\nZincir (aynı konuşmanın yazara ait öbür tweetleri, eskiden yeniye):\n" + "\n".join(satirlar)
+    son = f"\n(zincir burada kesildi: toplam {len(metin)} karakter)"
+    return metin if len(metin) <= ZINCIR_SINIRI else metin[:ZINCIR_SINIRI - len(son)] + son
 
 
 def x_tepkileri(konusma):
-    """Saf: yanıtlar. Yazarın kendi yanıtları işaretlenir."""
+    """Saf: yanıtlar. Yazarın kendi yanıtları işaretlenir; metni bozuk yanıt atlanır, öbürleri kalır."""
     tweet = _sozluk(konusma.get("status"))
     sahip = _yazar(tweet)
     return [{"metin": re.sub(r"^(@\w{1,15}(\s+|$))+", "", t.get("text") or ""), "begeni": sayi(t.get("likes")), "yanit": sayi(t.get("replies")),
-             "sahip": bool(sahip) and _yazar(t) == sahip} for t in _liste(konusma.get("replies"))]
+             "sahip": bool(sahip) and _yazar(t) == sahip} for t in _liste(konusma.get("replies"))
+            if isinstance(t.get("text"), (str, type(None)))]
 
 
 def sahibin_yanitlari(konusma):
@@ -158,6 +174,18 @@ def instagram_kodu(url):
     return m.group(1) if m and (p.hostname or "").lower().removeprefix("www.") == "instagram.com" else None
 
 
+def _bul(x, ad):
+    """Saf: iç içe veride adı verilen alanın bütün değerleri."""
+    if isinstance(x, dict):
+        if ad in x:
+            yield x[ad]
+        for v in x.values():
+            yield from _bul(v, ad)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _bul(v, ad)
+
+
 def _yorum_dugumleri(x):
     if isinstance(x, dict):
         if "comment_like_count" in x and "text" in x:
@@ -169,16 +197,19 @@ def _yorum_dugumleri(x):
             yield from _yorum_dugumleri(v)
 
 
-def instagram_yorumlari(html, sahip=""):
-    """Saf: gönderi sayfasına gömülü veriden yorumlar. Girişsiz ziyaretçiye yalnız ilk sayfa (12 kadar) verilir."""
-    sonuc, gorulen = [], set()
+def _gomulu_veriler(html):
     for ham in re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', html or "", re.S):
-        if "comment_like_count" not in ham:
-            continue
-        try:
-            veri = json.loads(ham)
-        except (ValueError, RecursionError):
-            continue
+        if "comment_like_count" in ham:
+            try:
+                yield json.loads(ham)
+            except (ValueError, RecursionError):
+                continue
+
+
+def instagram_yorumlari(veriler, sahip=""):
+    """Saf: gönderi sayfasına gömülü veriden (html) ya da çözülmüş cevaplardan (liste) yorumlar; aynı yorum bir kez."""
+    sonuc, gorulen = [], set()
+    for veri in _gomulu_veriler(veriler) if isinstance(veriler, str) else veriler:
         for y in _yorum_dugumleri(veri):
             kimlik = y.get("pk") or y.get("id") or id(y)
             if kimlik in gorulen:
@@ -190,12 +221,49 @@ def instagram_yorumlari(html, sahip=""):
     return sonuc
 
 
+def instagram_devami(veri):
+    """Saf: sonraki yorum sayfasının imleci; yoksa None. Sayfada başka listelerin imleci de olabilir, yalnız yorum bağlantısına bakılır."""
+    for b in _bul(veri, "comments_connection"):
+        sayfa = _sozluk(_sozluk(b).get("page_info"))
+        if sayfa.get("has_next_page") and isinstance(sayfa.get("end_cursor"), str):
+            return sayfa["end_cursor"]
+    return None
+
+
+def _instagram_ek_sayfalar(html, kod):
+    """İlk sayfa en yeni yorumlardır; beğenilenler çoğu zaman eskilerdedir. Sayfanın girişsiz ziyaretçiye açık kendi sorgusuyla en çok
+    INSTAGRAM_EK_SAYFA sayfa daha okunur. Ret, giriş duvarı ya da biçim değişikliğinde durur; o ana kadar gelenle yetinilir."""
+    veriler = list(_gomulu_veriler(html))
+    try:
+        jeton = re.search(r'\["LSD",\[\],\{"token":"([\w-]+)"', html).group(1)
+        medya = re.search(r'"media_id":"(\d+)"', html).group(1)
+        imlec = next((i for i in map(instagram_devami, veriler) if i), None)
+        son = time.monotonic() + INSTAGRAM_SURESI
+        for _ in range(INSTAGRAM_EK_SAYFA):
+            if not imlec or time.monotonic() > son:
+                break
+            govde = urlencode({"lsd": jeton, "doc_id": INSTAGRAM_SORGU, "variables": json.dumps({"after": imlec, "first": 24, "media_id": medya})})
+            cevap = _json_al("https://www.instagram.com/api/graphql", "www.instagram.com", {
+                "Content-Type": "application/x-www-form-urlencoded", "X-FB-LSD": jeton, "Origin": "https://www.instagram.com",
+                "Referer": f"https://www.instagram.com/p/{kod}/", "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty"},
+                govde.encode())
+            veriler.append(cevap)
+            onceki, imlec = imlec, instagram_devami(cevap)
+            if imlec == onceki:
+                break
+            time.sleep(1)
+    except Exception:
+        pass
+    return veriler
+
+
 def _instagram_oku(kod, sahip):
     # Sayfa, tarayıcının sayfa açarken gönderdiği başlıklar olmadan yorumsuz bir kabuk olarak geliyor
     with denetli_ac(f"https://www.instagram.com/p/{kod}/", {"User-Agent": TARAYICI, "Accept": "text/html", "Accept-Language": "en-US,en;q=0.9",
                     "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Site": "none", "Sec-Fetch-Dest": "document"}, 30,
                     lambda h: h == "www.instagram.com") as cevap:
-        return instagram_yorumlari(cevap.read(CEVAP_SINIRI).decode("utf-8", errors="replace"), sahip)
+        html = cevap.read(CEVAP_SINIRI).decode("utf-8", errors="replace")
+    return instagram_yorumlari(_instagram_ek_sayfalar(html, kod), sahip)
 
 
 # --- Ortak ------------------------------------------------------------------------------------------------

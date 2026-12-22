@@ -13,6 +13,7 @@ PAKET_KLASORU = PROJE / "okuma"  # git dışında; paket başına bir klasör
 PAKET_SURUMU = 2  # `bilgi` alanlarının anlamı değişince artar: eski sürümün paketi (ör. `_ozel_metin` işareti yok) kullanılmaz
 PAKET_SAAT = 24  # Üçüncü deneme en geç 7 saat sonra: bundan eski paket bayattır, silinir
 SAKLANAN_BILGI = ("title", "description", "uploader", "duration")  # ve hattın kendi "_..." alanları
+SAKLANMAYAN = {"_tepki"}  # Yabancıların ham yorumları diske yazılmaz; yeniden denemede kart yorumsuz yazılır
 # Modele gitmeyen ara dosyalar saklanmaz: videonun kendisi, ses, birleştirilmeden önceki tek tek görseller
 ATLA = re.compile(r"(video|ses|agy|alt)\..*|(foto|makale\d*|slayt)_\d+\.jpg")
 PAKET_BOYUT = 60_000_000  # bayt; aşan okuma saklanmaz, yeniden deneme baştan okur
@@ -41,7 +42,7 @@ def paketi_kaydet(url, klasor, tur, metin, bilgi, sure, pano, gorsel=None):
             shutil.copyfile(p, gecici / p.name)
         veri = {"surum": PAKET_SURUMU, "url": url, "zaman": time.time(), "tur": tur, "metin": metin, "sure": sure, "pano": pano.name if pano else None,
                 "dosyalar": {p.name: p.stat().st_size for p in dosyalar},
-                "bilgi": {k: v for k, v in bilgi.items() if k in SAKLANAN_BILGI or k.startswith("_")}}
+                "bilgi": {k: v for k, v in bilgi.items() if k in SAKLANAN_BILGI or (k.startswith("_") and k not in SAKLANMAYAN)}}
         (gecici / "paket.json").write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
         shutil.rmtree(yer, ignore_errors=True)
         os.replace(gecici, yer)

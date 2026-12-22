@@ -13,7 +13,7 @@ from yakala.ortak import Hata, calistir
 from yakala.ayar import METIN_SINIRI, MODEL, ayar_oku, site_ekran_sayisi
 from yakala.medya import denetli_ac, guvenli_link, indir, metin_yolu, video_platformu
 from yakala.gemini import video_oku
-from yakala.tepki import (sahibin_yanitlari, tepki_acik, x_konusmasi, x_tepkileri, x_zinciri,
+from yakala.tepki import (_liste, _sozluk, sahibin_yanitlari, tepki_acik, x_konusmasi, x_tepkileri, x_zinciri,
                            zincir_metni)
 
 # --- Sınıflandırma: gelen bağlantı önce tanınır, sonra türüne göre okunur ----------------------------------
@@ -28,7 +28,8 @@ GITHUB_AYRILMIS = {"features", "topics", "marketplace", "explore", "settings", "
                    "customer-stories", "resources", "solutions", "team", "events", "github-copilot"}
 CHROME = os.environ.get("YAKALA_CHROME") or "/usr/bin/google-chrome"
 KISA_SINIR = 3000  # Tweetteki bağlantı bir seviye derin okunurken metin sınırı
-MAKALE_SINIRI = 15000  # Bağlanan tweet bir X makalesiyse sınır bu
+MAKALE_SINIRI = 28000  # Bağlanan tweetteki ya da yazarın kendi zincirindeki X makalesinin sınırı
+TWEET_SINIRI = 60000  # Tweetin bütün metni (makale, zincir, bağlantılar, video dökümü); METIN_SINIRI video ve PDF ile ortak, ona yetmez
 DERIN_BAGLANTI = 2  # Tweetteki en çok kaç dış bağlantı okunur
 CANVAS_NOTU = "canvas/oyun benzeri site; metin az, ekran görüntüsüne dayan"
 EKRAN_X, EKRAN_Y = 1400, 900
@@ -475,6 +476,40 @@ def site_gorsel_sayisi(klasor):
 # --- Tweet okuyucu --------------------------------------------------------------------------------------
 # Girişli tarayıcıyla profil okumak sunucuda ve tek tweet için uygun değil. Tek tweet girişsiz fxtwitter API'sinden
 # okunur; düşerse eski metin yoluna (beyin.py) dönülür.
+def metni_kes(metin, sinir):
+    """Saf: sınırı aşan metni keser ve kesildiğini sonuna yazar (satır sınıra dahil). Kesilmiş metni yeniden kesmek satırı korur."""
+    if len(metin) <= sinir:
+        return metin
+    son = f"\n(metin burada kesildi: {sinir} karakter sınırı aşıldı, devamı okunmadı)"
+    return metin[:sinir - len(son)] + son
+
+
+def yazilabilir(x):
+    """Saf: ağdan gelen verideki yarım emojiler (tek kalmış surrogate) "?" olur; yoksa metin UTF-8'e yazılamaz ve kart düşer."""
+    if isinstance(x, str):
+        return x.encode("utf-16", "surrogatepass").decode("utf-16", "replace").replace("\ufffd", "?") if re.search("[\ud800-\udfff]", x) else x
+    if isinstance(x, dict):
+        return {yazilabilir(k): yazilabilir(v) for k, v in x.items()}
+    return [yazilabilir(v) for v in x] if isinstance(x, list) else x
+
+
+def tweet_duzelt(t):
+    """Saf: hizmet biçimi değiştirirse beklenmeyen türdeki alan yok sayılır, tweetin geri kalanı okunur. None → None."""
+    if not isinstance(t, dict):
+        return None
+    t = yazilabilir(t)
+    for ad in ("author", "media", "raw_text", "article", "quote"):
+        if ad in t and not isinstance(t[ad], dict):
+            t[ad] = None
+    if not isinstance(t.get("text"), str):
+        t["text"] = ""
+    if t.get("media"):
+        t["media"] = {**t["media"], **{ad: _liste(t["media"].get(ad)) for ad in ("photos", "videos")}}
+    if t.get("quote"):
+        t["quote"] = tweet_duzelt(t["quote"])
+    return t
+
+
 def tweet_verisi(url):
     """api.fxtwitter.com'dan tweet sözlüğü; olmazsa None."""
     import urllib.request
@@ -494,23 +529,43 @@ def tweet_verisi(url):
 
 
 MAKALE_BICIM = {"header-one": "### ", "header-two": "### ", "header-three": "#### ", "unordered-list-item": "- ",
-                "ordered-list-item": "- ", "blockquote": "> "}
+                "blockquote": "> "}
 
 
-def _makale_blogu(blok, varlik):
-    """Saf: makalenin tek bloğu; başlık ve liste işaretiyle. Bağlantı adresi yazının yanına, gömülü kod ve tweet yerine konur
-    (bunlar metinde değil, bloğun gösterdiği varlıkta durur)."""
+def _makale_blogu(blok, varlik, sira=0):
+    """Saf: makalenin tek bloğu; başlık ve liste işaretiyle (`sira`: numaralı listedeki sırası). Bağlantı adresi yazının yanına,
+    gömülü kod, tweet ve görsel alt yazısı yerine konur (bunlar metinde değil, bloğun gösterdiği varlıkta durur)."""
     metin, ekler = (blok.get("text") or "").strip(), []
     for a in blok.get("entityRanges") or []:
         v = varlik.get(str(a.get("key"))) if isinstance(a, dict) else None
-        veri = (v.get("data") or {}) if isinstance(v, dict) else {}
+        veri = _sozluk(_sozluk(v).get("data"))
         if veri.get("markdown"):
             ekler.append(str(veri["markdown"]).strip())
         elif veri.get("tweetId"):
             ekler.append(f"(gömülü tweet: https://x.com/i/status/{veri['tweetId']})")
         elif str(veri.get("url") or "").startswith("https://") and veri["url"] not in metin:
             ekler.append(f"({veri['url']})")
-    return (MAKALE_BICIM.get(blok.get("type"), "") if metin else "") + " ".join(([metin] if metin else []) + ekler)
+        if isinstance(veri.get("caption"), str) and veri["caption"].strip():
+            ekler.append(f"(görsel alt yazısı: {veri['caption'].strip()})")
+    isaret = f"{sira}. " if sira else MAKALE_BICIM.get(blok.get("type"), "")
+    return (isaret if metin else "") + " ".join(([metin] if metin else []) + ekler)
+
+
+def _makale_govdesi(bloklar, varlik):
+    """Saf: blokların metni. Biçimi bozuk blok düz metniyle kalır, metni de yoksa atlanır. Numaralı liste her derinlikte kendi
+    sırasını tutar; araya liste olmayan bir blok girince baştan başlar."""
+    satirlar, sayac = [], {}
+    for b in _liste(bloklar):
+        tur, derinlik = str(b.get("type")), b.get("depth") if type(b.get("depth")) is int else 0
+        numarali = tur == "ordered-list-item"
+        sayac = {d: n for d, n in sayac.items() if tur.endswith("-list-item") and (d < derinlik or d == derinlik and numarali)}
+        if numarali:
+            sayac[derinlik] = sayac.get(derinlik, 0) + 1
+        try:
+            satirlar.append(_makale_blogu(b, varlik, sayac[derinlik] if numarali else 0))
+        except Exception:
+            satirlar.append(b["text"].strip() if isinstance(b.get("text"), str) else "")
+    return "\n".join(s for s in satirlar if s)
 
 
 def _makale_metni(makale):
@@ -520,34 +575,37 @@ def _makale_metni(makale):
     varlik = icerik.get("entityMap") or {}  # X bazen liste, bazen sözlük veriyor
     if isinstance(varlik, list):
         varlik = {str(v.get("key")): v.get("value") for v in varlik if isinstance(v, dict)}
-    govde = "\n".join(s for s in (_makale_blogu(b, varlik) for b in (icerik.get("blocks") or []) if isinstance(b, dict)) if s)
+    govde = _makale_govdesi(icerik.get("blocks"), _sozluk(varlik))
     return "\n".join(p for p in (f"Başlık: {makale.get('title')}" if makale.get("title") else "",
-                                 govde or makale.get("preview_text") or "") if p)
+                                 govde or str(makale.get("preview_text") or "")) if p)
 
 
-def tweet_baglantilari(t):
-    """Saf: tweetteki (ve alıntıdaki) bağlantılar, sırayla, tekrarsız. t.co ve X'in kendi sayfaları (makale, profil,
+def tweet_baglantilari(t, alintidan=True):
+    """Saf: tweetteki (ve `alintidan` ise alıntıdaki) bağlantılar, sırayla, tekrarsız. t.co ve X'in kendi sayfaları (makale, profil,
     tweetin kendi fotoğrafı) atılır; başka bir tweete bağlantı (17.12) x.com/<kullanıcı>/status/<no> olarak kalır.
     Tweetin kendisi ve alıntıladığı tweet zaten okunduğu için onlar atılır."""
     adaylar = []
     alinti = t.get("quote") if isinstance(t.get("quote"), dict) else {}
     bilinen = {str(t.get("id") or ""), str(alinti.get("id") or "")} - {""}
-    for kaynak in (t, alinti):
-        for f in ((kaynak.get("raw_text") or {}).get("facets") or []):
-            if isinstance(f, dict) and f.get("type") == "url":
-                adaylar.append(f.get("replacement") or f.get("expanded") or f.get("url") or "")
-        adaylar += re.findall(r"https?://[^\s)\]]+", kaynak.get("text") or "")
+    for kaynak in (t, alinti) if alintidan else (t,):
+        for f in _liste(_sozluk(kaynak.get("raw_text")).get("facets")):
+            if f.get("type") == "url":
+                adaylar.append(str(f.get("replacement") or f.get("expanded") or f.get("url") or ""))
+        adaylar += re.findall(r"https?://[^\s)\]]+", kaynak["text"] if isinstance(kaynak.get("text"), str) else "")
     sonuc = []
     for a in adaylar:
         a = a.rstrip(".,;:!?…\"'”’»`")
-        if not a.startswith("https://"):
+        try:
+            if not a.startswith("https://") or not _host(a):
+                continue
+        except ValueError:  # "https://[..." gibi adres sayılmayan yazı
             continue
         if _host(a) in ("x.com", "twitter.com"):
             m = re.match(r"/(\w{1,15})/(?:status(?:es)?|article)/(\d+)", urlsplit(a).path)
             if not m or m.group(2) in bilinen or m.group(1) == "i":
                 continue
             a = f"https://x.com/{m.group(1)}/status/{m.group(2)}"
-        elif _host(a) in ("t.co", ""):
+        elif _host(a) == "t.co":
             continue
         if a not in sonuc:
             sonuc.append(a)
@@ -559,8 +617,8 @@ def tweet_fotolari(t, sinir=TWEET_FOTO):
     (orijinal 4096 px olabilir; model zaten küçültür). Yalnız twimg.com."""
     sonuc = []
     for f in ((t.get("media") or {}).get("photos") or []):
-        adres = (f.get("url") or "") if isinstance(f, dict) else ""
-        if adres.startswith("https://") and (_host(adres) == "twimg.com" or _host(adres).endswith(".twimg.com")):
+        adres = str(f.get("url") or "") if isinstance(f, dict) else ""
+        if re.match(r"https://([\w-]+\.)*twimg\.com/", adres):
             sonuc.append(adres.split("?")[0] + "?name=large")
     return sonuc[:sinir]
 
@@ -576,9 +634,8 @@ def makale_gorselleri(t, sinir=MAKALE_GORSEL):
     makale = next((x["article"] for x in (t, alinti) if isinstance(x.get("article"), dict)), {})
     sonuc = []
     for oge in [makale.get("cover_media")] + (makale.get("media_entities") if isinstance(makale.get("media_entities"), list) else []):
-        bilgi = (oge.get("media_info") or {}) if isinstance(oge, dict) else {}
-        adres = bilgi.get("original_img_url") or ""
-        if adres.startswith("https://") and (_host(adres) == "twimg.com" or _host(adres).endswith(".twimg.com")):
+        adres = str(_sozluk(_sozluk(oge).get("media_info")).get("original_img_url") or "")
+        if re.match(r"https://([\w-]+\.)*twimg\.com/", adres):
             adres = adres.split("?")[0] + "?name=large"
             if adres not in sonuc:
                 sonuc.append(adres)
@@ -675,11 +732,11 @@ def derin_oku(baglantilar, klasor, kuru, video_hakki=False):
             if tur == "github":
                 metin, _, _ = github_oku(bag, kisa=True)
             elif tur == "tweet":
-                t2 = tweet_verisi(bag)
+                t2 = tweet_duzelt(tweet_verisi(bag))
                 if t2 is None:
                     raise Hata("tweet", "fxtwitter okuyamadı")
                 makaleli = t2.get("article") or (t2.get("quote") or {}).get("article")  # Makale kısa kesilirse işe yaramaz
-                metin = tweet_metni(t2)[:MAKALE_SINIRI if makaleli else KISA_SINIR]
+                metin = metni_kes(tweet_metni(t2), MAKALE_SINIRI) if makaleli else tweet_metni(t2)[:KISA_SINIR]
             elif tur == "video" and video_hakki and video is None:
                 dosya, vbilgi = indir(bag, klasor)
                 dokum, sure, pano = video_oku(bag, dosya, vbilgi, klasor)
@@ -705,10 +762,16 @@ def derin_oku(baglantilar, klasor, kuru, video_hakki=False):
     return "\n\n".join(bloklar), ilk_png, video
 
 
+def zincir_makaleleri(zincir):
+    """Saf: yazarın zincirindeki tweetlerin X makaleleri (zincirin karakter sınırına girmez, her biri MAKALE_SINIRI)."""
+    metinler = [(t["id"], _makale_metni(t.get("article"))) for t in zincir]
+    return "".join(f"\n\nZincirdeki makale (https://x.com/i/status/{no}):\n{metni_kes(m, MAKALE_SINIRI)}" for no, m in metinler if m)
+
+
 def tweet_oku(url, klasor, kuru):
     """(metin, bilgi, pano). Tweette video varsa (ya da API okunamadıysa) eski video yolu denenir. Tweetin kendi
     görselleri foto.jpg olur (17.12): video yoksa modele giden ana görüntü odur, video varsa kareye ek."""
-    t = tweet_verisi(url)
+    t = tweet_duzelt(tweet_verisi(url))
     metin, bilgi, pano = "", None, None
     if t is None or (t.get("media") or {}).get("videos"):
         try:
@@ -729,17 +792,21 @@ def tweet_oku(url, klasor, kuru):
         bilgi["_araclar"] = "beyin.py metin"
         return metin, bilgi, pano
     yazili, baglantilar = tweet_metni(t), tweet_baglantilari(t)
-    konusma = x_konusmasi(t.get("id") or tweet_no(url)) if tepki_acik("x") else {}
-    zincir, yanitlar = "", []
-    try:  # Hizmet cevabın biçimini değiştirirse tweet yine okunsun, yalnız yorumsuz kalsın
-        if konusma:
-            no = t.get("id") or tweet_no(url)
-            zincir, yanitlar = zincir_metni(x_zinciri(konusma, no), no), x_tepkileri(konusma)
-            for y in sahibin_yanitlari(konusma):  # "Bağlantı ilk yorumda": yazarın kendi yazdığı bağlantılar da okunur
-                baglantilar += [b for b in tweet_baglantilari(y) if b not in baglantilar and tweet_no(b) != str(no)]
+    no = str(t.get("id") or tweet_no(url))
+    konusma = _sozluk(yazilabilir(x_konusmasi(no))) if tepki_acik("x") else {}
+    zincir, yanitlar = [], []
+    try:  # Hizmet cevabın biçimini değiştirirse tweet yine okunsun; zincir ve yorumlar birbirini düşürmesin
+        zincir = x_zinciri(konusma, no)
+        yazili += zincir_metni(zincir, no) + zincir_makaleleri(zincir)
     except Exception:
         pass
-    yazili += zincir
+    try:
+        yanitlar = x_tepkileri(konusma)
+    except Exception:
+        pass
+    okunan = {no} | {str(x["id"]) for x in zincir}
+    for y in sahibin_yanitlari(konusma):  # "Bağlantı ilk yorumda": yazarın kendi yazdığı bağlantılar da okunur, alıntıladığı yabancınınki değil
+        baglantilar += [b for b in tweet_baglantilari(y, alintidan=False) if b not in baglantilar and tweet_no(b) not in okunan]
     derin, png, video = derin_oku(baglantilar, klasor, kuru, video_hakki=pano is None)
     if derin:
         yazili += "\n\n" + derin
@@ -778,7 +845,8 @@ def tweet_oku(url, klasor, kuru):
     if video:
         araclar.append(f"yt-dlp, faster-whisper {MODEL} (bağlantılı video)")
     bilgi["_araclar"] = ", ".join(araclar)
-    return metin[:METIN_SINIRI], bilgi, pano
+    bilgi["_metin_siniri"] = TWEET_SINIRI  # analiz_et ve ölçüm de aynı sınırla keser (model.modele_giden)
+    return metni_kes(yazilabilir(metin), TWEET_SINIRI), yazilabilir(bilgi), pano
 
 
 def ture_gore_oku(tur, url, klasor, kuru, gorsel=None):

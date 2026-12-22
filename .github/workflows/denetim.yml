@@ -1,6 +1,6 @@
 # Her gönderimde ve çekme isteğinde tek doğrulama komutunu koşar (derleme, JSON, n8n akışı, gizlilik, birim testleri).
 # Testler ağ, model ve anahtar gerektirmez; ek paket kurulmaz (yalnız standart kütüphane).
-# Ölçülen ortam: Ubuntu, Python 3.12 (289 sınama). Yerelde ayrıca Windows 11 + Python 3.14 ile koşuldu.
+# Ölçülen ortam: Ubuntu, Python 3.12 (348 sınama). Yerelde ayrıca Windows 11 + Python 3.14 ile koşuldu.
 name: denetim
 
 on:

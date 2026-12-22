@@ -1,7 +1,7 @@
 """Model: bağlam, istem ve tek `claude -p` çağrısı; okunan yeterli mi denetimi ve ölçüm."""
 from yakala.ortak import Hata, calistir
 from yakala.ayar import BAGLAM_DOSYALARI, METIN_SINIRI, NOT_BASLIGI, PROFIL, PROJELER, VAULT, yorum_kipi
-from yakala.okuyucu import site_gorsel_sayisi
+from yakala.okuyucu import metni_kes, site_gorsel_sayisi
 
 
 def baglam():
@@ -50,12 +50,20 @@ def gecmis_ve_isler(klasor, kaynak):
     return kaynak, ekler
 
 
+def modele_giden(bilgi, metin):
+    """Saf: metnin modele giden kadarı. Okuyucu kendi sınırını koyduysa (tweet: `_metin_siniri`) o, yoksa METIN_SINIRI."""
+    sinir = bilgi.get("_metin_siniri")
+    return metni_kes(metin or "", sinir) if sinir else (metin or "")[:METIN_SINIRI]
+
+
 def analiz_et(bilgi, metin, pano, klasor, notu="", tur=None):
     aciklama = (bilgi.get("description") or "")[:3000]
     if notu:  # Kullanıcının yakalarken yazdığı neden: linkli kartta da modele gitsin
         aciklama = f"Kullanıcının notu: {notu}\n\n{aciklama}"
-    (klasor / "metin.txt").write_text(metin[:METIN_SINIRI] or "(konuşma yok)", encoding="utf-8")
-    (klasor / "aciklama.txt").write_text(aciklama or "(açıklama yok)", encoding="utf-8")
+    modele = modele_giden(bilgi, metin)
+    # errors="replace": yarım emoji gibi UTF-8'e yazılamayan karakter kartı düşürmesin, "?" olsun
+    (klasor / "metin.txt").write_text(modele or "(konuşma yok)", encoding="utf-8", errors="replace")
+    (klasor / "aciklama.txt").write_text(aciklama or "(açıklama yok)", encoding="utf-8", errors="replace")
     ajan = yorum_kipi() == "ajan"
     if not ajan:  # Ajan kipinde model kullanıcıyı tanımak zorunda değil: yalnız özetler
         (klasor / "kullanici.txt").write_text(baglam(), encoding="utf-8")
@@ -99,6 +107,9 @@ def analiz_et(bilgi, metin, pano, klasor, notu="", tur=None):
     if not pano:
         kaynak = (f"Bu klasörde {'bir PDF belgesinden' if tur == 'pdf' else 'bir tweet ya da web sayfasından'} çıkan metin var: metin.txt, aciklama.txt (boş olabilir). "
                   "Görüntü yok; 'Görüntüde ne var' başlığına 'Görüntü yok' yaz. Ayrıca ")
+    uzun = len(modele) > METIN_SINIRI  # Read uzun dosyayı parça parça verir
+    if uzun:
+        kaynak += "(metin.txt uzun: Read bir seferde hepsini vermezse offset ile sonuna kadar oku), "
     kaynak, ek_basliklar = gecmis_ve_isler(klasor, kaynak)
     if ajan:
         giris = kaynak.removesuffix("Ayrıca ").rstrip().rstrip(",")
@@ -180,7 +191,7 @@ def analiz_et(bilgi, metin, pano, klasor, notu="", tur=None):
     # --tools araç kümesini kısıtlar, --allowedTools yalnız izin verir (ölçüm: ilki olmadan 29 araç yüklü kalıyor).
     # Kart ve dosya yazma betikte kalır: model yalnız okur. Vault dışında çalışır, hook'ları tetiklemez.
     cikti = calistir(["claude", "-p", istem, "--model", "sonnet", "--strict-mcp-config", "--tools", "Read", "--allowedTools", "Read",
-                      "--max-turns", str(8 + (bilgi.get("_slayt") or 0) + len(ek_basliklar))],
+                      "--max-turns", str(8 + (bilgi.get("_slayt") or 0) + len(ek_basliklar) + (3 if uzun else 0))],
                      "analiz", 600, klasor)
     if "## Ne anlatıyor" not in cikti:
         raise Hata("analiz", "model beklenen biçimde cevap vermedi: " + cikti.strip()[:200])
@@ -208,7 +219,7 @@ def eksik_satiri(tur, neden):
 def yeterli_mi(tur, metin, bilgi, sure, pano):
     """(yeterli mi, neden). Video: süre 0 ve döküm < 200 karakter; diğerleri: metin < 300 karakter ve görüntü yok."""
     n = len((metin or "").strip())
-    if bilgi.get("_eksik"):
+    if bilgi.get("_eksik") and not (pano and pano.stem == "gorsel"):  # Kullanıcının kendi ekran görüntüsü varsa içerik oradadır
         return False, bilgi["_eksik"]
     if tur == "foto":
         return (False, bilgi["_slayt_eksik"]) if bilgi.get("_slayt_eksik") else (True, "")
@@ -238,7 +249,7 @@ def olcum_hesapla(bilgi, modele, notu=""):
     """Saf: sonuç JSON'una giden ölçüm. model_karakter: metin.txt +
     aciklama.txt'ye yazılanın yaklaşık uzunluğu (analiz_et'teki kırpmalarla aynı). site_gorsel: sitenin kaç görüntüsü."""
     aciklama = (bilgi.get("description") or "")[:3000] + (f"Kullanıcının notu: {notu}\n\n" if notu else "")
-    olcum = {"model_karakter": len((modele or "")[:METIN_SINIRI]) + len(aciklama)}
+    olcum = {"model_karakter": len(modele_giden(bilgi, modele)) + len(aciklama)}
     if "_site_gorsel" in bilgi:
         olcum["site_gorsel"] = bilgi["_site_gorsel"]
     return olcum
