@@ -16,6 +16,8 @@ from yakala.gecmis import baglam_dosyalari_yaz
 from yakala.gemini import gemini_paketi, video_oku
 from yakala.okuyucu import siniflandir, ture_gore_oku
 from yakala.paket import bayat_paketleri_sil, paket_acik, paketi_kaydet, paketi_sil, paketi_yukle
+from yakala.elek import oneri_bolumu
+from yakala.tepki import tepki_ekle
 from yakala.slayt import foto_gonderisi, foto_oku
 from yakala.model import analiz_et, eksik_satiri, model_metni, olcum_hesapla, olcum_satiri, yeterli_mi
 from yakala.yaz import kart_tamamla, kart_yaz, karttaki_analiz, ozet_cikar
@@ -157,6 +159,8 @@ def isle(url, kuru, gorsel=None, notu=""):
             bayat_paketleri_sil()
         kayitli = paketi_yukle(url, klasor, gorsel) if paketli else None
         tur, metin, bilgi, sure, pano = kayitli or kaynagi_oku(url, klasor, kuru, gorsel)
+        if not kayitli:
+            tepki_ekle(url, bilgi)
         eksik, olcum = None, {}
         if tur:
             yeter, neden = yeterli_mi(tur, metin, bilgi, sure, pano)
@@ -173,6 +177,9 @@ def isle(url, kuru, gorsel=None, notu=""):
         dogrulama = "" if eksik else dogrula(url, analiz, bilgi, klasor, notu, gorsel)  # Eksik okunanın iddiası yoklanmaz
         if dogrulama:
             analiz = f"{analiz}\n\n{dogrulama}"
+        oneriler = oneri_bolumu(bilgi)  # Yorumlar: ana model görmez, karta yalnız süzülen adlar girer
+        if oneriler:
+            analiz = f"{analiz}\n\n{oneriler}"
         etiket = etiket_satiri(analiz)
         if kuru:
             if tur:

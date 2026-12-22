@@ -22,7 +22,7 @@ from yakala.ortak import Hata, adres_gizle
 # Parçalardaki her ad `analiz.<ad>` olarak da okunur (testler ve elle çağrılar için). `analiz.<ad> = değer` yazılınca
 # değer, o adı taşıyan bütün parçalara da geçer: yoksa atama yalnız burada kalır, parça kendi kopyasıyla sürerdi.
 _PARCALAR = tuple(importlib.import_module(f"yakala.{ad}") for ad in (
-    "ortak", "ayar", "kutu", "durum", "medya", "adlar", "gemini", "okuyucu", "slayt", "belge", "gecmis", "model", "akis", "dogrula", "paket", "yaz",
+    "ortak", "ayar", "kutu", "durum", "medya", "adlar", "gemini", "tepki", "okuyucu", "elek", "slayt", "belge", "gecmis", "model", "akis", "dogrula", "paket", "yaz",
     "sira", "hat"))
 
 

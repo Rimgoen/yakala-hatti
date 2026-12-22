@@ -178,7 +178,7 @@ class Tweet(unittest.TestCase):
     def test_gercek_makale_bicimi(self):
         m = analiz.tweet_metni(MAKALELI)
         self.assertIn("Makale (X makalesi):\nBaşlık: Kısa video üretiminde", m)
-        self.assertIn("Beş dakikanızı ayırın, ne öğrendiğimi anlatayım.\nKısa dizi", m)
+        self.assertIn("Beş dakikanızı ayırın, ne öğrendiğimi anlatayım.\n### Kısa dizi", m)
         self.assertEqual(analiz.tweet_baglantilari(MAKALELI), [])  # makale bağlantısı ayrıca okunmaz
 
     MAKALE_GORSELLI = {"id": "9", "text": "oku", "quote": {"id": "8", "text": "makale", "article": {

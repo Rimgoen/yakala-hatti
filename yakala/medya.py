@@ -71,11 +71,11 @@ class _DenetliYonlendirme(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def denetli_ac(adres, basliklar=None, sure=30, izinli=lambda host: True):
+def denetli_ac(adres, basliklar=None, sure=30, izinli=lambda host: True, veri=None):
     """Hattın kendi indirmeleri (görsel, slayt, PDF, kısa bağlantı) için urlopen: ilk adres ve her yönlendirme denetlenir."""
     if urlsplit(adres).scheme != "https" or not izinli((urlsplit(adres).hostname or "").lower()):
         raise Hata("link", f"izin verilmeyen adres: {urlsplit(adres).hostname}")
-    istek = urllib.request.Request(adres_denetle(adres), headers=basliklar or {"User-Agent": "yakala"})
+    istek = urllib.request.Request(adres_denetle(adres), data=veri, headers=basliklar or {"User-Agent": "yakala"})
     return urllib.request.build_opener(_DenetliYonlendirme(izinli)).open(istek, timeout=sure)
 
 

@@ -149,7 +149,7 @@ def foto_oku(gonderi, klasor):
         satirlar.append(f"Arka plandaki ses: {int(veri['duration'])} sn ({veri.get('track') or 'adı yok'}); yazıya dökülmedi")
     if yerler:
         satirlar.append("Resimler (soldan sağa): " + " · ".join(yerler))
-    bilgi = {"description": aciklama, "title": veri.get("title") or aciklama[:80], "uploader": veri.get("uploader") or hesap,
+    bilgi = {"id": no, "description": aciklama, "title": veri.get("title") or aciklama[:80], "uploader": veri.get("uploader") or hesap,
              "_araclar": "yt-dlp (sayfa), ffmpeg (slaytlar)", "_slayt": len(resimler)}
     if not adresler:
         bilgi["_slayt_eksik"] = "slayt adresleri sayfada bulunamadı, yalnız açıklama okundu"

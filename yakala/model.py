@@ -208,6 +208,8 @@ def eksik_satiri(tur, neden):
 def yeterli_mi(tur, metin, bilgi, sure, pano):
     """(yeterli mi, neden). Video: süre 0 ve döküm < 200 karakter; diğerleri: metin < 300 karakter ve görüntü yok."""
     n = len((metin or "").strip())
+    if bilgi.get("_eksik"):
+        return False, bilgi["_eksik"]
     if tur == "foto":
         return (False, bilgi["_slayt_eksik"]) if bilgi.get("_slayt_eksik") else (True, "")
     if tur == "pdf":  # Başlık ve sayfa işaretleri değil, belgenin kendi yazısı sayılır
