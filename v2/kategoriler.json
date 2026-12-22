@@ -1,0 +1,155 @@
+{
+  "aciklama": "Örnek kontrollü sözlük (içerik uydurmadır). Her kategori bir DURUMDUR (araç türü değil): 'şu durumda kalınca buraya bak'. Model yalnız bu listeden seçer; liste kendiliğinden büyümez, öneriler koşu kaydında toplanır. En çok 15. Kendi listeni ayrı bir dosyada tut ve kökteki ayarlar.json 'kategori_dosyasi' ile göster.",
+  "kategoriler": [
+    {
+      "anahtar": "guc-yetmeyince",
+      "ad": "bilgisayarın gücü yetmeyince",
+      "tanim": "Bilgisayarın ekran kartı, belleği ya da hızı bir işe yetmiyor; gücü başka yerden bulmak ya da işi hafifletmek gerekiyor.",
+      "ornek_sozler": [
+        "render çok uzun sürüyor",
+        "bellek yetmiyor",
+        "program açılırken donuyor"
+      ]
+    },
+    {
+      "anahtar": "ucuza-uretim",
+      "ad": "az parayla görsel, ses ya da video üretmek",
+      "tanim": "Bir görsel, ses ya da kısa video gerekiyor; ücretsiz ya da kullandıkça öde bir yol aranıyor.",
+      "ornek_sozler": [
+        "ücretsiz görsel aracı",
+        "ucuz seslendirme",
+        "afişe görsel lazım"
+      ]
+    },
+    {
+      "anahtar": "kodla-video",
+      "ad": "videoyu kodla kurgulamak",
+      "tanim": "Kurgu, altyazı ya da hareketli grafik elle değil betikle üretilmek isteniyor.",
+      "ornek_sozler": [
+        "altyazıyı otomatik ekle",
+        "kurguyu betikle yap",
+        "hareketli başlık"
+      ]
+    },
+    {
+      "anahtar": "video-bicimi",
+      "ad": "kısa videoya biçim ararken",
+      "tanim": "Kısa bir video çekilecek; açılış, ritim ya da ekran düzeni için örnek aranıyor.",
+      "ornek_sozler": [
+        "videoya nasıl başlanır",
+        "açılış cümlesi",
+        "ekran düzeni örneği"
+      ]
+    },
+    {
+      "anahtar": "hesap-buyutme",
+      "ad": "bir hesabın ya da bültenin izleyicisini artırmak",
+      "tanim": "Bir kulüp, dükkân ya da blog hesabının paylaşımları planlanacak ve hangisinin tuttuğu ölçülecek.",
+      "ornek_sozler": [
+        "paylaşım takvimi",
+        "abone artmıyor",
+        "hangi başlık daha iyi"
+      ]
+    },
+    {
+      "anahtar": "ajan-duzeni",
+      "ad": "birden çok yapay zekâ ajanını birlikte çalıştırmak",
+      "tanim": "İşi ajanlara bölmek, birbirine denetletmek ya da ne yaptıklarını izlemek gerekiyor.",
+      "ornek_sozler": [
+        "işi ajanlara böl",
+        "ajanın günlüğü",
+        "iki model karşılaştır"
+      ]
+    },
+    {
+      "anahtar": "model-limiti",
+      "ad": "model bütçesi ya da kotası yetmeyince",
+      "tanim": "Kullanılan modelin kotası doldu ya da ücreti yüksek; daha ucuz ya da yerel bir seçenek aranıyor.",
+      "ornek_sozler": [
+        "kota doldu",
+        "yerel model",
+        "daha ucuz model"
+      ]
+    },
+    {
+      "anahtar": "site-tasarimi",
+      "ad": "site ya da arayüz tasarlarken",
+      "tanim": "Bir sayfa ya da uygulama arayüzü tasarlanacak; düzen, renk ya da hareket için örnek aranıyor.",
+      "ornek_sozler": [
+        "ana sayfa örneği",
+        "renk seçimi",
+        "menü nasıl dizilir"
+      ]
+    },
+    {
+      "anahtar": "oyuna-malzeme",
+      "ad": "oyuna ses, efekt ya da sahne lazım olunca",
+      "tanim": "Oyun yaparken ses efekti, görsel efekt ya da üç boyutlu model gibi hazır malzeme gerekiyor.",
+      "ornek_sozler": [
+        "oyunda ses yok",
+        "patlama efekti",
+        "üç boyutlu ağaç"
+      ]
+    },
+    {
+      "anahtar": "cihaz-duzeni",
+      "ad": "bilgisayarı ve telefonu düzenli tutmak",
+      "tanim": "Disk doldu, dosya taşımak ya da yedek almak gerekiyor; küçük yardımcı program aranıyor.",
+      "ornek_sozler": [
+        "disk doldu",
+        "telefondan dosya aktar",
+        "yedek almak"
+      ]
+    },
+    {
+      "anahtar": "gelir-fikri",
+      "ad": "ek gelir ya da müşteri ararken",
+      "tanim": "Satılabilecek bir hizmet ya da ilk müşteriyi bulma yolu aranıyor.",
+      "ornek_sozler": [
+        "ne satabilirim",
+        "ilk müşteri",
+        "fiyat nasıl verilir"
+      ]
+    },
+    {
+      "anahtar": "beyin-duzeni",
+      "ad": "not sistemini geliştirmek",
+      "tanim": "Notları bulunabilir kılmak, şablon ve düzen kurmak isteniyor.",
+      "ornek_sozler": [
+        "notu bulamıyorum",
+        "şablon lazım",
+        "etiket düzeni"
+      ]
+    },
+    {
+      "anahtar": "guvenlik-dogrulama",
+      "ad": "bir siteyi ya da hesabı doğrulamak ve korunmak",
+      "tanim": "Bir site ya da ileti güvenilir mi anlamak, hesabı ve cihazı korumak gerekiyor.",
+      "ornek_sozler": [
+        "bu site güvenilir mi",
+        "iki adımlı giriş",
+        "sahte ileti"
+      ]
+    },
+    {
+      "anahtar": "baglama-otomasyon",
+      "ad": "uygulamaları birbirine bağlamak",
+      "tanim": "Bir uygulamayı başka bir uygulamaya ya da zamanlanmış bir işe bağlamak gerekiyor.",
+      "ornek_sozler": [
+        "formdan tabloya",
+        "her sabah çalışsın",
+        "iki uygulamayı bağla"
+      ]
+    },
+    {
+      "anahtar": "okul-gunluk",
+      "ad": "ders çalışırken ve günlük hayatta",
+      "tanim": "Ders çalışmak, sunum hazırlamak ya da günlük bir işi kolaylaştırmak gerekiyor.",
+      "ornek_sozler": [
+        "sınava çalışma planı",
+        "sunum hazırlamak",
+        "alışveriş listesi"
+      ]
+    }
+  ]
+}

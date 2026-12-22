@@ -1,0 +1,10 @@
+{
+  "name": "yakala",
+  "version": "1.0.0",
+  "description": "Yakala hattının n8n bağımlılığı (akış: akis.json). Testler Python tarafındadır: python denetim.py",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "n8n": "^2.46.6"
+  }
+}

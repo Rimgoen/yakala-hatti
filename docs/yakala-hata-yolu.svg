@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Yakala: hata yolu"><title>Yakala: hata yolu</title><defs><marker id="uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker></defs><rect width="800" height="520" fill="#ffffff"/>
+<text x="144" y="26" font-size="14" fill="#1f3a5f" text-anchor="middle" font-weight="600">Analiz hata verirse</text>
+<rect x="24" y="44" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="144.0" y="74.9" text-anchor="middle" font-size="12.5" fill="#16191d">analiz.py bir adımda hata verir</text>
+<text x="144.0" y="91.9" text-anchor="middle" font-size="12.5" fill="#16191d">(indirme, ses, kare, analiz, kart)</text>
+<rect x="24" y="148" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="144.0" y="178.9" text-anchor="middle" font-size="12.5" fill="#16191d">Telegram: hangi adım, ne hatası</text>
+<text x="144.0" y="195.9" text-anchor="middle" font-size="12.5" fill="#16191d">ve “deneme 1/3”</text>
+<path d="M144.0,114.0 L144.0,148.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="24" y="252" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="144.0" y="282.9" text-anchor="middle" font-size="12.5" fill="#16191d">Kayıt kutuda açık kalır;</text>
+<text x="144.0" y="299.9" text-anchor="middle" font-size="12.5" fill="#16191d">1 saat, sonra 6 saat sonra yeniden</text>
+<path d="M144.0,218.0 L144.0,252.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="24" y="356" width="240" height="70" rx="8" fill="#fbeceb" stroke="#9b1c1c" stroke-width="1.4"/>
+<text x="144.0" y="386.9" text-anchor="middle" font-size="12.5" fill="#16191d">3. hata: kayda “hata” etiketi,</text>
+<text x="144.0" y="403.9" text-anchor="middle" font-size="12.5" fill="#16191d">tek mesaj, artık denenmez</text>
+<path d="M144.0,322.0 L144.0,356.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<text x="400" y="26" font-size="14" fill="#1f3a5f" text-anchor="middle" font-weight="600">Sistem durursa</text>
+<rect x="280" y="44" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="74.9" text-anchor="middle" font-size="12.5" fill="#16191d">Sunucu bekçisi</text>
+<text x="400.0" y="91.9" text-anchor="middle" font-size="12.5" fill="#16191d">15 dakikada bir bakar</text>
+<rect x="280" y="148" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="170.4" text-anchor="middle" font-size="12.5" fill="#16191d">n8n 10 dakikadır tur atmıyor mu?</text>
+<text x="400.0" y="187.4" text-anchor="middle" font-size="12.5" fill="#16191d">Kutuda 26 saatlik kayıt var mı?</text>
+<text x="400.0" y="204.4" text-anchor="middle" font-size="12.5" fill="#16191d">Kutu 3 tur okunamadı mı?</text>
+<path d="M400.0,114.0 L400.0,148.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="280" y="252" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="282.9" text-anchor="middle" font-size="12.5" fill="#16191d">Telegram: durmuş / takıldı /</text>
+<text x="400.0" y="299.9" text-anchor="middle" font-size="12.5" fill="#16191d">kutuyu okuyamıyor (birer kez)</text>
+<path d="M400.0,218.0 L400.0,252.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="280" y="356" width="240" height="70" rx="8" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="400.0" y="386.9" text-anchor="middle" font-size="12.5" fill="#16191d">Düzelince tek mesaj:</text>
+<text x="400.0" y="403.9" text-anchor="middle" font-size="12.5" fill="#16191d">“düzeldi”</text>
+<path d="M400.0,322.0 L400.0,356.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<text x="656" y="26" font-size="14" fill="#b4530f" text-anchor="middle" font-weight="600">Yedek yola inilirse</text>
+<rect x="536" y="44" width="240" height="70" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="656.0" y="74.9" text-anchor="middle" font-size="12.5" fill="#16191d">Gemini düşer</text>
+<text x="656.0" y="91.9" text-anchor="middle" font-size="12.5" fill="#16191d">ya da video inmez</text>
+<rect x="536" y="148" width="240" height="70" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="656.0" y="178.9" text-anchor="middle" font-size="12.5" fill="#16191d">Analiz eski yolla sürer</text>
+<text x="656.0" y="195.9" text-anchor="middle" font-size="12.5" fill="#16191d">(döküm ve karelerle)</text>
+<path d="M656.0,114.0 L656.0,148.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="536" y="252" width="240" height="70" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="656.0" y="282.9" text-anchor="middle" font-size="12.5" fill="#16191d">Kartın “Araçlar” satırına</text>
+<text x="656.0" y="299.9" text-anchor="middle" font-size="12.5" fill="#16191d">nedeni yazılır</text>
+<path d="M656.0,218.0 L656.0,252.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<rect x="536" y="356" width="240" height="70" rx="8" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="656.0" y="386.9" text-anchor="middle" font-size="12.5" fill="#16191d">Telegram&#x27;a tek satır haber:</text>
+<text x="656.0" y="403.9" text-anchor="middle" font-size="12.5" fill="#16191d">sessiz kalite kaybı olmasın</text>
+<path d="M656.0,322.0 L656.0,356.0" fill="none" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#uc)"/>
+<text x="400" y="474" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="600">İlke: hiçbir hata sessiz kalmaz; hiçbir bağlantı, kartı yazılmadan kutudan çıkmaz.</text>
+<rect x="250" y="493" width="22" height="14" rx="3" fill="#fdf1e6" stroke="#b4530f" stroke-width="1.6"/>
+<text x="280" y="504" font-size="12" fill="#16191d" text-anchor="start">vizeden sonra eklendi</text>
+<rect x="440" y="493" width="22" height="14" rx="3" fill="#f3f6fa" stroke="#9fb0c3" stroke-width="1.2"/>
+<text x="470" y="504" font-size="12" fill="#16191d" text-anchor="start">vizede vardı</text>
+</svg>

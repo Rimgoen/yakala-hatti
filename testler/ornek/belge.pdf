@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 729 >>
+stream
+BT /F1 12 Tf 50 750 Td 16 TL (Kucuk bir ornek belge) Tj T* (Bu belge sinama icin elle yazildi ve gercek bir kaynaktan alinmadi.) Tj T* (Madde 1: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 2: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 3: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 4: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 5: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 6: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 7: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* (Madde 8: ornek hat PDF baglantisini okur ve metnini modele verir.) Tj T* ET
+endstream
+endobj
+6 0 obj
+<< /Length 58 >>
+stream
+BT /F1 12 Tf 50 750 Td (Ikinci sayfanin tek satiri.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+8 0 obj
+<< /Title (Kucuk ornek) /Author (Ornek Yazar) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000001153 00000 n 
+0000001261 00000 n 
+0000001331 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+1395
+%%EOF

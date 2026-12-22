@@ -1,0 +1,23 @@
+# Her gönderimde ve çekme isteğinde tek doğrulama komutunu koşar (derleme, JSON, n8n akışı, gizlilik, birim testleri).
+# Testler ağ, model ve anahtar gerektirmez; ek paket kurulmaz (yalnız standart kütüphane).
+# Ölçülen ortam: Ubuntu, Python 3.12 (289 sınama). Yerelde ayrıca Windows 11 + Python 3.14 ile koşuldu.
+name: denetim
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tek doğrulama komutu
+        run: python denetim.py --tam

@@ -1,0 +1,30 @@
+{
+  "model_komutu": "~/.local/bin/claude -p --model sonnet --tools \"\" --strict-mcp-config --no-session-persistence",
+  "model_zaman_asimi_sn": 420,
+  "grup_boyu": 10,
+  "paralel": 3,
+  "kart_metin_siniri": 3300,
+  "rapor_karakter_siniri": 3500,
+  "rapor_gun": 3,
+  "rapor_ilk_satir": "Yakala v2 denemesi bitti.",
+  "rapor_son_satir": "Bu bir deneme; hiçbir nota yazılmadı, hiçbir şey kurulmadı.",
+  "ek_hedefler": [
+    {
+      "anahtar": "arac-kuyrugu",
+      "ad": "Denenecek araçlar",
+      "aciklama": "Kullanıcının işlerinden hiçbirine doğrudan bağlanmayan ama kendi bilgisayarında ya da telefonunda işine yarayabilecek araç. Yalnız gerçek bir işe bağ kurulamıyorsa seçilir; satır, aracın tek bir küçük denemesidir."
+    }
+  ],
+  "bos_fiiller": ["incele", "değerlendir", "araştır", "düşün", "keşfet", "öğren", "bak", "izle", "oku", "göz at", "göz gezdir", "gözden geçir", "takip et", "not et", "aklında tut", "göz önünde bulundur"],
+  "bilgi_model_komutu": "~/.local/bin/claude -p --model sonnet --tools \"WebSearch,WebFetch\" --allowedTools \"WebSearch,WebFetch\" --strict-mcp-config --no-session-persistence --output-format stream-json --verbose",
+  "bilgi_izinli_araclar": ["WebSearch", "WebFetch"],
+  "bilgi_zaman_asimi_sn": 360,
+  "bilgi_paralel": 4,
+  "bilgi_azami_bakma": 4,
+  "bilgi_klasoru": "teslim/bilgi",
+  "bilgi_kategori_dosyasi": "",
+  "bilgi_cabuk_eskir_gun": 14,
+  "bilgi_yavas_eskir_gun": 180,
+  "bilgi_kullanici_baglami": "",
+  "bilgi_telegram_son_satir": "Bu bir deneme; hiçbir nota yazılmadı, hiçbir şey kurulmadı."
+}

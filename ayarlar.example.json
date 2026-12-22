@@ -1,0 +1,105 @@
+{
+  "_okuyun": "Örnek ayar. Kopyala: ayarlar.json (git dışında). Yazılmayan anahtar koddaki varsayılanı alır; telefon kuyruğu için github_kutu, Telegram gönderimi için bildirim_komutu gerekir. Her anahtarın açıklaması aşağıda _aciklamalar içinde ve README'de. Değerler uydurmadır.",
+  "esik": 5,
+  "azami_saat": 24,
+  "notlu_beklemez": false,
+  "github_kutu": "kullanici-adi/linkler-kutusu",
+  "bekci_sessiz_gun": 0,
+  "bekci_hatirlat_saat": 0,
+  "yorum": "betik",
+  "siniflandirma": true,
+  "site_ekran": 2,
+  "tiktok_foto": true,
+  "makale_gorsel": true,
+  "pdf_oku": true,
+  "ad_duzelt": false,
+  "okuma_paketi": false,
+  "dogrulama": false,
+  "gecmis_ara": false,
+  "is_panosu": [],
+  "gemini": false,
+  "gemini_kaynak": "api",
+  "vault": "/srv/vault",
+  "vault_duzeni": {
+    "kart_klasoru": "Inbox/Yakala",
+    "liste": "Kutuphane/yakalananlar.md",
+    "katalog": "Kutuphane/Kart katalogu.md",
+    "siniflanmamis": "Kutuphane/Siniflanmamis.md"
+  },
+  "raflar": {
+    "iş fikri": "Kutuphane/Is fikirleri.md",
+    "pasif gelir": "Kutuphane/Is fikirleri.md",
+    "proje fikri": "Kutuphane/Is fikirleri.md",
+    "araç": "Kutuphane/Arac kutusu.md",
+    "içerik konusu": "Kutuphane/Icerik bicimleri.md",
+    "içerik biçimi": "Kutuphane/Icerik bicimleri.md",
+    "beceri": "Kutuphane/Beceriler.md",
+    "konu başlığı": "Kutuphane/Konu basliklari.md"
+  },
+  "projeler": {
+    "oyun-projesi": "Projeler/oyun-projesi",
+    "blog": "Projeler/blog"
+  },
+  "baglam_dosyalari": [
+    [
+      "Kisisel/su-anki-isler.md",
+      2500
+    ]
+  ],
+  "kullanici_baglami": "Windows dizüstü (8 GB bellek), Android telefon, ekran kartı olmayan kiralık bir sunucu; bir yapay zekâ aboneliği var. Bütçe kısıtlı. Kod yazmaz, kodu yapay zekâya yazdırır.",
+  "kategori_dosyasi": "",
+  "bildirim_komutu": [
+    "telegram-gonder",
+    "--dosya",
+    "{dosya}"
+  ],
+  "bildirim_sonrasi_komut": [],
+  "gemini_agy": {
+    "ssh_hedef": "",
+    "komut": "agy"
+  },
+  "gorsel_tasiyici": {
+    "ssh_hedef": "sunucu",
+    "uzak_klasor": "/srv/vault/Inbox/Yakala/dosyalar",
+    "uzak_onek": "",
+    "haber_ssh_hedef": "",
+    "haber_kuyrugu": "~/.yakala/haber-kuyruk.txt"
+  },
+  "_aciklamalar": {
+    "esik": "al.py: kaç yeni link birikince toplu analiz başlar (yeniden denemeler eşiği beklemez).",
+    "azami_saat": "al.py: en eski link bu kadar saat bekleyince eşik dolmasa da analiz başlar (sessiz bekleme olmasın).",
+    "github_kutu": "Telefondan gelen linklerin açık kayıt (issue) olarak durduğu özel GitHub deposu, sahip/ad biçiminde. al.py `gh` ile okur, bekci.py GitHub REST ile.",
+    "bekci_sessiz_gun": "bekci.py: kutuya bu kadar gündür hiç yeni kayıt düşmediyse tek uyarı (telefondaki kısayol ya da anahtarı bozulmuş olabilir). 0 = kapalı (varsayılan); kendi link atma sıklığına göre seç, seyrek atıyorsan yüksek tut.",
+    "bekci_hatirlat_saat": "bekci.py: arıza sürdükçe uyarı bu kadar saatte bir yinelenir (ör. 6). 0 = kapalı (varsayılan): her arıza için tek uyarı.",
+    "yorum": "\"betik\": analiz.py kartı yorumlar ve listeye, rafa, projeye yerleştirir. \"ajan\": model yalnız özetler, kart `bekliyor` kalır; yorumu ve yerleştirmeyi ayrı bir ajan yapar (o ajan bu depoda değil).",
+    "siniflandirma": "true: link önce kurala göre video / github / tweet / site diye ayrılır ve türüne göre okunur. Yoksa ya da false: eski yol (önce video diye indir, inmezse metin). YAKALA_SINIFLANDIRMA=1/0 bunu ezer.",
+    "site_ekran": "Site türünde modele giden en çok ekran görüntüsü (1-4; ilk ekran + sayfa uzunsa ortadan ek görüntü).",
+    "tiktok_foto": "true: TikTok fotoğraf gönderisi (kaydırılan resimler) slayt slayt okunur; en çok 12 slayt. Anahtar yoksa kapalı: gönderi video sayılır, inmez. Yalnız \"siniflandirma\" açıkken etkilidir.",
+    "makale_gorsel": "true: tweetteki X makalesinin kapak ve gövde görselleri de (en çok 8, 4'erli tek resimlerde) modele gider. Anahtar yoksa kapalı: yalnız makalenin metni okunur.",
+    "pdf_oku": "true: PDF bağlantısı (adresi .pdf ile biten ya da arxiv.org/pdf/...) indirilip metni okunur (en çok 50 MB, 80 sayfa; pypdf gerekir). Anahtar yoksa kapalı: PDF site sayılır. Yalnız \"siniflandirma\" açıkken etkilidir.",
+    "ad_duzelt": "true: ses dökümündeki özel adlar başlık ve açıklamadaki yazımla karşılaştırılıp düzeltilir (kod, model değil; \"hiper freyms\" → HyperFrames). Emin olunmayana dokunulmaz, düzeltilenler karta yazılır. Varsayılan false.",
+    "dogrulama": "true: analizden sonra ayrı bir model çağrısı kartın asıl iddiasını internette yoklar (yalnız arama ve sayfa açma; ona yalnız iddia ve adres gider). Karta etiket ve kodun saydığı açılan sayfalar yazılır. Kart başına bir model çağrısı daha demektir. Varsayılan false.",
+    "gecmis_ara": "true: analizden önce eski kartlarda modelsiz arama yapılır; benzer kart varsa en çok 3 tanesinin özeti modele gider ve karta \"Bizde ne var\" bölümü eklenir (yeni olan ne, öncekini doğruluyor mu). Varsayılan false.",
+    "is_panosu": "Süren işlerin notları: vault köküne göre dosya kalıpları (ör. [\"Projeler/*/README.md\"]). Üst bilgisinde `durum: aktif` ve `siradaki:` olan notların sıradaki adımı modele gider, karta \"Hangi işe değer\" bölümü eklenir. Boşsa kapalı.",
+    "okuma_paketi": "true: kaynak okunduktan sonra döküm, kareler ve Gemini paketi `okuma/` klasöründe (git dışında) en çok 24 saat saklanır; model ya da kart adımı düşerse yeniden deneme indirmeden sürer. Kart yazılınca silinir. Varsayılan false.",
+    "gemini": "true: videoyu ayrıca Gemini izler ve yorumsuz bir ham veri paketi yazar (GEMINI_API_KEY gerekir). Anahtar yazılmazsa kodun varsayılanı AÇIK'tır (Linux); anahtar yoksa her videoda 'Gemini izleyemedi' haberi düşer (gemini_agy.ssh_hedef doluysa video yedek yoldan o makineye gider). Windows'ta hep kapalıdır.",
+    "gemini_kaynak": "\"api\": önce Gemini API, düşerse agy yedeği. \"agy\": yalnız agy yedeği.",
+    "vault": "Not sisteminin (Markdown vault) kökü. YAKALA_VAULT ortam değişkeni bunu ezer; ikisi de yoksa ~/vault.",
+    "vault_duzeni": "Vault köküne göre yollar: kart klasörü (beyin.py'nin kartı açtığı yer; içinde dosyalar/ ve .ham/), yakalananlar listesi, kart kataloğu, rafı bulunamayan fikirlerin düştüğü dosya.",
+    "raflar": "Fikir türü → raf dosyası. Raf dosyası yoksa fikir 'siniflanmamis' dosyasına düşer.",
+    "projeler": "Aktif projeler: anahtar → vault'taki klasör (içinde README.md, '## İlerleme' bölümü okunur). Projeye yarayan kart klasördeki yakalananlar.md'ye düşer. Boşsa proje eşlemesi yapılmaz.",
+    "baglam_dosyalari": "Modele 'kullanıcı kim' bağlamı olarak verilecek vault notları: [yol, karakter sınırı]. Ayrıca kökteki profil.md (örneği profil.example.md) okunur.",
+    "kullanici_baglami": "v2 bilgi kartı işçisine giden kısa durum cümlesi (cihazlar, bütçe, abonelik). v2/ayar.json içindeki bilgi_kullanici_baglami doluysa o kullanılır.",
+    "kategori_dosyasi": "v2: kendi kategori listenin yolu (depo köküne göre ya da tam yol; biçimi v2/kategoriler.json gibi). Boşsa depodaki örnek liste kullanılır; verilen dosya yoksa v2 hata verir.",
+    "bildirim_komutu": "bildir.py'nin Telegram'a göndermek için çalıştırdığı komut; {dosya} yerine mesajın yazıldığı geçici dosya gelir. Telegram anahtarı bu komutun kendi aracında durur.",
+    "bildirim_sonrasi_komut": "İsteğe bağlı: gönderimden sonra çalışan, hatası önemsenmeyen komut (ör. not senkronunu hemen tetiklemek).",
+    "gemini_agy": "İsteğe bağlı Gemini yedeği: video ssh ile bu makineye gider, orada Gemini komut satırı aracı çalışır. ssh_hedef boşsa yedek denenmez.",
+    "gorsel_tasiyici": "gorsel_gonder.py: bilgisayarda Ctrl+Alt+B ile alınan ekran görüntülerini ssh ile sunucudaki vault kopyasına taşır. uzak_onek: uzak komutun önüne eklenir (ör. bir kapsayıcının içinde çalıştırmak için). haber_ssh_hedef boşsa hata haberi yazılmaz.",
+    "profil": "İsteğe bağlı: kullanıcı profili not sisteminde duruyorsa vault köküne göre yolu (ör. \"Kisisel/profil.md\"). Yoksa depodaki profil.md okunur; YAKALA_PROFIL bunu ezer.",
+    "ajan_satiri": "İsteğe bağlı (\"yorum\": \"ajan\" iken): karta yazılan ve al.py'nin 'bu kart ajanı bekliyor' diye tanıdığı satır. Varsayılan: \"Yorum ve yerleştirme: ayrı ajan yapacak.\" Değiştirirsen eski kartlardaki satır tanınmaz.",
+    "ajan_adi": "İsteğe bağlı: Telegram özetindeki '🧠 <ad> yorumlayıp yerleştirecek.' satırındaki ad. Varsayılan: Ajan.",
+    "not_basligi": "İsteğe bağlı: notlu kaynakta analizin ilk başlığı. Varsayılan: \"## Kullanıcının baktığı yer\".",
+    "gemini_env": "İsteğe bağlı: GEMINI_API_KEY satırının durduğu dosya. YAKALA_GEMINI_ENV bunu ezer; ikisi de yoksa ~/.config/yakala/gemini.env.",
+    "notlu_beklemez": "al.py: true ise \"Yakala + Not\" ile not yazılmış link eşiği (esik) beklemeden bir sonraki turda analiz edilir. Varsayılan false: notlu link de toplu analizi bekler."
+  }
+}

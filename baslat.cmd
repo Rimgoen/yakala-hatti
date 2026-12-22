@@ -1,0 +1,13 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+set PYTHONUTF8=1
+set N8N_USER_FOLDER=%~dp0
+set N8N_LISTEN_ADDRESS=127.0.0.1
+set N8N_PORT=5678
+set N8N_DIAGNOSTICS_ENABLED=false
+set N8N_VERSION_NOTIFICATIONS_ENABLED=false
+set N8N_PERSONALIZATION_ENABLED=false
+set N8N_RUNNERS_ENABLED=true
+set NODES_EXCLUDE=[]
+call node_modules\.bin\n8n.cmd start
