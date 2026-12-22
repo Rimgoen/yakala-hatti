@@ -1,7 +1,7 @@
 # Yakala
 
-**Telefonda gördüğün bir bağlantıyı (video, tweet, makale, PDF, GitHub deposu, site) paylaş; sistem onu senin yerine
-okusun, yapay zekâya özetletsin ve not sistemine kart olarak yazsın.**
+**Telefonda ya da bilgisayarda gördüğün şeyi tek hareketle yakala: bağlantı (video, tweet, makale, PDF, GitHub deposu, site),
+ekran görüntüsü ya da seçili metin. Sistem onu senin yerine okur, yapay zekâya özetletir ve not sistemine kart olarak yazar.**
 
 [![denetim](https://github.com/Rimgoen/yakala-hatti/actions/workflows/denetim.yml/badge.svg)](https://github.com/Rimgoen/yakala-hatti/actions/workflows/denetim.yml)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
@@ -11,7 +11,7 @@ Sistem Analizi dersi final projesi · n8n + Python + yapay zekâ
 
 | Sorun | Çözüm |
 |---|---|
-| Telefonda görülen yararlı içerik kaybolur. Bağlantıyı kaydetmek yetmez; ne dediğini öğrenmek için yeniden izlemek gerekir. | "Paylaş" menüsünde tek dokunuş yeter. Sistem içeriği okur, not kartını yazar, Telegram'dan kısa bir özet yollar. |
+| Telefonda ve bilgisayarda görülen yararlı içerik kaybolur. Bağlantıyı kaydetmek yetmez; ne dediğini öğrenmek için yeniden izlemek gerekir. | Telefonda "Paylaş" menüsü, bilgisayarda Ctrl+Alt+B yeter. Sistem içeriği okur, not kartını yazar, Telegram'dan kısa bir özet yollar. |
 
 **Örnek çıktı** (Telegram mesajı; biçim gerçektir, içerik uydurmadır):
 
@@ -94,7 +94,7 @@ Uzun ayrıntılar kapalı bölümlerdedir; başlığına tıklayınca açılır.
 <summary><b>English summary</b></summary>
 
 Yakala ("catch") is a personal capture pipeline. A link shared from a phone becomes an issue in a
-private GitHub repository (the *inbox*); an n8n workflow wakes every two minutes and runs Python scripts that classify
+private GitHub repository (the *inbox*); links, screenshots and selected text captured on the computer join the same queue as cards; an n8n workflow wakes every two minutes and runs Python scripts that classify
 the link (video / photo post / GitHub / tweet / PDF / website), fetch it (yt-dlp, faster-whisper, ffmpeg, GitHub API, headless Chrome),
 ask a Claude model (read-only) to summarise it, write a Markdown card into an Obsidian-style vault and send a
 Telegram digest. Core rule: *a link never leaves the inbox until its card is written* — failures are retried at most
